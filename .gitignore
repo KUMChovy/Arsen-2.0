@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.expo/
+android/
+ios/
+*.log
+.env
+.env.*
+!.env.example
+.secrets/
+amplify.local.json
+.amplify/
+*.jks
+*.keystore

@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Arsen",
+    "slug": "arsen-2",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.arsen.app"
+    },
+    "plugins": ["expo-dev-client"]
+  }
+}

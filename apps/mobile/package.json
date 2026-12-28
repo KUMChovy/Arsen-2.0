@@ -1,0 +1,22 @@
+{
+  "name": "@arsen/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "expo start --dev-client",
+    "android": "expo run:android",
+    "typecheck": "tsc --noEmit",
+    "build": "expo export --platform android"
+  },
+  "dependencies": {
+    "@arsen/core": "workspace:*",
+    "expo": "58.1.5",
+    "expo-dev-client": "58.0.23",
+    "expo-status-bar": "58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  }
+}

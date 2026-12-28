@@ -1,0 +1,25 @@
+{
+  "name": "arsen-2",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24.24.0 <27",
+    "pnpm": "12.31.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @arsen/mobile dev",
+    "dev:admin": "pnpm --filter @arsen/admin dev",
+    "test": "pnpm --filter @arsen/core test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "build": "pnpm -r --if-present build",
+    "mobile:android": "pnpm --filter @arsen/mobile android"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}
