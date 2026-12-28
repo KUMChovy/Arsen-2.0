@@ -1,6 +1,6 @@
 # Arsen 2.0
 
-Registro de entrenamiento de fuerza para Android. Funciona sin conexión y sin cuenta; la nube sirve para cuentas, respaldos y el catálogo de ejercicios. Incluye un panel web de administración.
+Registro de entrenamiento de fuerza para Android. Funciona sin conexión y sin cuenta; la nube complementa el uso local con cuentas, respaldos, catálogo global y auditoría administrativa. Incluye un panel web para el dueño.
 
 **Estado:** en definición (fase 0). El avance está en [`PRODUCT_SPEC.md`](PRODUCT_SPEC.md).
 
@@ -11,8 +11,6 @@ Registro de entrenamiento de fuerza para Android. Funciona sin conexión y sin c
 | `apps/mobile` | App Android (Expo, TypeScript, SQLite) |
 | `apps/admin` | Panel web (React) |
 | `packages/core` | Cálculos y validación compartidos |
-| `amplify.jsonc` (raíz) | Configuración de AWS Amplify Gen 3, cuando se inicialice en una tarea futura |
-| `migrations/` (raíz) | Migraciones SQL de Amplify Gen 3, al configurar backend local |
 
 ## Requisitos y configuración (Windows / PowerShell)
 
@@ -55,7 +53,7 @@ Abre la URL que imprime Vite para revisar admin. La app móvil usa el applicatio
 
 ## Nube
 
-P0-1 no inicia sesión ni inicializa Amplify. La tarea DB-0 configura la cuenta manualmente; DB-1/DB-5 decidirán y probarán el backend según la documentación AWS Amplify Gen 3 vigente. Su configuración es `amplify.jsonc` en la raíz; cuando se inicializa el backend local, usa `migrations/`, mientras que `.secrets/` y `amplify.local.json` son locales e ignorados.
+P0-1 no inicia sesión ni configura la nube. La decisión de proveedor, plan y configuración se mantiene en [ARCHITECTURE.md](ARCHITECTURE.md); su preparación y validación corresponden a DB-0/DB-1/DB-5.
 
 ## Documentos
 
@@ -64,5 +62,7 @@ P0-1 no inicia sesión ni inicializa Amplify. La tarea DB-0 configura la cuenta 
 | [`AGENTS.md`](AGENTS.md) | Reglas para agentes de IA |
 | [`PRODUCT_SPEC.md`](PRODUCT_SPEC.md) | Funcionalidades y progreso |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Cómo está construido |
-| `PROJECT_OVERVIEW.md` | Objetivo y usuarios (P0-2) |
+| [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) | Objetivo, usuarios y funcionamiento general |
+| [`apps/mobile/PRODUCT.md`](apps/mobile/PRODUCT.md) | Contexto de producto de la app Android |
+| [`apps/admin/PRODUCT.md`](apps/admin/PRODUCT.md) | Contexto de producto del panel web |
 | `DATA_MODEL.md` | Datos y relaciones (DB-1) |

@@ -12,7 +12,7 @@ Funcionalidades y progreso de Arsen 2.0.
 ## Fase 0: Definición
 
 - [x] **P0-1 Proyecto base.** Monorepo con `apps/mobile`, `apps/admin`, `packages/core` y la carpeta de la nube; TypeScript estricto, lint y pruebas funcionando. Completa los comandos en `AGENTS.md` y `README.md`.
-- [ ] **P0-2 Documentos base.** Revisar `AGENTS.md`, `README.md`, `PRODUCT_SPEC.md` y `ARCHITECTURE.md`; crear `PROJECT_OVERVIEW.md` y el `PRODUCT.md` de cada app. `DESIGN.md` nace en UI-1 y `DATA_MODEL.md` en DB-1.
+- [x] **P0-2 Documentos base.** Revisar `AGENTS.md`, `README.md`, `PRODUCT_SPEC.md` y `ARCHITECTURE.md`; crear `PROJECT_OVERVIEW.md` y el `PRODUCT.md` de cada app. `DESIGN.md` nace en UI-1 y `DATA_MODEL.md` en DB-1.
 
 ## Fase 1: Interfaz (con datos falsos)
 
@@ -27,9 +27,9 @@ Funcionalidades y progreso de Arsen 2.0.
 - [ ] **DB-1 Modelo de datos y esquema local.** Primero escribir `DATA_MODEL.md` (entidades, relaciones, reglas) a partir de este archivo. Tablas mínimas: `exercise`, `routine`, `routine_day`, `routine_exercise`, `session`, `session_exercise`, `set_log`, `muscle_target`, `body_measurement`, `deload_cycle`, `settings`, `session_health`. Todas con `id` UUIDv7, `created_at`, `updated_at`, `deleted_at`.
 - [ ] **DB-2 Migraciones.** Actualizar la app conserva los datos.
 - [ ] **DB-3 Catálogo inicial.** Se carga una sola vez, con IDs estables e imágenes WebP ligeras. Solo contenido e imágenes con licencia que permita usarlos.
-- [ ] **DB-0 Cuenta AWS** (manual, lo hace el humano). Cuenta en "Paid plan" (el "Free plan" se cierra a los 6 meses), MFA activado, alerta de presupuesto que avise desde el primer centavo y proyecto Amplify en Basic.
+- [ ] **DB-0 Decisión y cuenta de nube** (manual, lo hace el humano). Elegir proveedor y plan compatibles con el presupuesto de $0; activar MFA y alertas de presupuesto antes de crear recursos. No se inicia ningún servicio de pago.
 - [ ] **DB-4 Modelo de nube.** `profile`, `backup`, `catalog_exercise`, `admin_audit`, con sus políticas de acceso. Actualizar `DATA_MODEL.md`. Requiere: DB-0.
-- [ ] **DB-5 Prueba técnica de Amplify.** Desde Expo en un teléfono: registrarse, iniciar sesión, guardar y leer un respaldo; otra cuenta no puede leerlo. Si algo falla, se busca la solución dentro de Amplify y se consulta antes de cambiar de servicio.
+- [ ] **DB-5 Prueba técnica del proveedor elegido.** Desde Expo en un teléfono: registrarse, iniciar sesión, guardar y leer un respaldo; otra cuenta no puede leerlo. Si algo falla, se busca primero la solución dentro del proveedor elegido y se consulta antes de cambiar de servicio.
 - [ ] **DB-6 Importador de JSON externo** (opcional). Importa un archivo que entrega el humano y muestra lo que no pudo emparejar. Requiere: DB-3 y un archivo de ejemplo.
 
 ## Fase 3: Preferencias, catálogo y rutinas
@@ -88,9 +88,9 @@ Funcionalidades y progreso de Arsen 2.0.
 
 ## Fase 8: Admin web
 
-- [ ] **G1 Catálogo global.** Borrador, imagen, publicar y archivar; carga por lotes y vista previa móvil. La app recibe los cambios sin alterar rutinas ni historial.
-- [ ] **G2 Cuentas.** Ver usuarios y respaldos, eliminar cuentas; cada usuario puede borrar la suya desde la app.
-- [ ] **G3 Auditoría.** Resumen y registro de toda acción destructiva. El registro en `admin_audit` se escribe desde G1 y G2.
+- [ ] **G1 Catálogo global.** Dashboard con resumen del catálogo y CRUD del catálogo global: crear y editar borradores, gestionar imágenes, publicar y archivar; carga por lotes y vista previa móvil. La app recibe los cambios sin alterar rutinas ni historial.
+- [ ] **G2 Cuentas.** El dashboard resume cuentas y respaldos; el admin permite ver usuarios y respaldos y eliminar cuentas. Cada usuario puede borrar la suya desde la app.
+- [ ] **G3 Auditoría.** El dashboard resume la auditoría y ofrece el registro de toda acción destructiva. El registro en `admin_audit` se escribe desde G1 y G2.
 
 ## Fase 9: Extras y v2
 

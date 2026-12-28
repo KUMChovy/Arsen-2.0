@@ -13,9 +13,9 @@ flowchart LR
     REPO --> DB[(SQLite)]
   end
   ADMIN[apps/admin] --> CORE
-  UC -. cuenta, respaldo, catálogo .-> API[AWS Amplify Gen 3]
-  ADMIN --> API
-  API --> PG[(PostgreSQL con RLS)]
+  UC -. cuenta, respaldo, catálogo .-> API[Proveedor de nube por definir]
+  ADMIN -. catálogo, cuentas, respaldos, auditoría .-> API
+  API --> PG[(Base de datos con RLS)]
 ```
 
 SQLite es la fuente de verdad del entrenamiento. La app completa funciona sin red y sin cuenta.
@@ -31,22 +31,20 @@ apps/
       ui/            sistema de diseño y tema
       data/          SQLite, migraciones, repositorios, seed
       platform/      notificaciones, archivos, imágenes, Health Connect
-      cloud/         cliente de Amplify, respaldo, catálogo remoto
+      cloud/         integración del proveedor elegido, respaldo, catálogo remoto
   admin/             React web
 packages/
   core/              cálculos, validación, tipos y formatos de intercambio
-amplify.jsonc        configuración AWS Amplify Gen 3 (raíz; se incorpora al inicializar backend)
-migrations/          migraciones SQL de Amplify Gen 3 (raíz; se incorpora con DB-1)
 docs/superpowers/    diseños y planes
 ```
 
-Las carpetas se crean cuando una tarea las necesita, no antes. La documentación vigente de AWS Amplify Gen 3 usa `amplify.jsonc` en la raíz y una carpeta `migrations/` en la raíz para los cambios de esquema SQL; no usa el directorio fuente `amplify/` de Amplify Gen 2. Los archivos locales `.secrets/` y `amplify.local.json` no se versionan. P0-1 documenta el patrón pero no ejecuta `aws amplifygen3 local init`, no inicia sesión y no crea recursos.
+Las carpetas, configuración y formato de migraciones de nube se definen cuando DB-0/DB-1 seleccionen un proveedor compatible con el presupuesto de $0. P0-1 no inicia sesión ni crea recursos de nube.
 
 ## 3. Reglas de dependencia
 
-- `packages/core` no importa React, Expo, SQLite ni Amplify. Recibe datos y devuelve datos; la fecha actual entra como parámetro.
+- `packages/core` no importa React, Expo, SQLite ni detalles del proveedor de nube. Recibe datos y devuelve datos; la fecha actual entra como parámetro.
 - Las pantallas no ejecutan SQL ni llaman a la nube. Usan casos de uso de su `feature`.
-- Solo `data/` conoce SQLite y solo `cloud/` conoce Amplify.
+- Solo `data/` conoce SQLite. Las vistas no llaman directamente a la nube; los casos de uso y adaptadores de cada app encapsulan las API del proveedor seleccionado.
 - Una `feature` no importa archivos internos de otra. Lo compartido sube a `ui/`, `data/` o `core`.
 - Las apps no se importan entre sí.
 
@@ -99,8 +97,8 @@ Cada una se resuelve en su tarea, con aprobación, y se anota aquí. No agregar 
 | Monorepo y validaciones de base | P0-1: pnpm workspaces, TypeScript estricto, ESLint + typescript-eslint, Vitest; Node.js 24.24.0 y pnpm 12.31.0 |
 | ApplicationId Android | P0-1: `com.arsen.app` |
 | Build raíz vs. build nativo | P0-1: `build` hace builds portables de core/admin y export Android; `mobile:android` compila e instala el binario con SDK local |
-| Amplify Gen 3 localización | P0-1: `amplify.jsonc` y `migrations/` viven en la raíz cuando se inicialice backend; secretos/estado local se ignoran |
+| Proveedor y plan de nube | DB-0/DB-1: elegir una opción dentro del presupuesto de $0 y definir configuración/migraciones según documentación vigente |
 | Dónde viven las imágenes publicadas por el admin sin S3 | DB-4 |
 | Si las imágenes subidas por el usuario entran en el respaldo y su tamaño máximo | A3, F3 |
-| Límites de Amplify Basic (base de datos, tráfico) frente a 5 respaldos por usuario | DB-5 |
+| Límites del proveedor/plan elegido frente a 5 respaldos por usuario | DB-5 |
 | Gráficas | D1 |

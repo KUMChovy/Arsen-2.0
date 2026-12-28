@@ -46,7 +46,7 @@ For every task:
 | --- | --- |
 | UI (`UI-*` and any screen) | §7 |
 | Calculations, validation, data | §6, `DATA_MODEL.md` |
-| Cloud (`DB-0`, `DB-4`, `DB-5`, `F*`, `G*`) | Current Amplify docs, §10 cost rules, ask before any change |
+| Cloud (`DB-0`, `DB-4`, `DB-5`, `F*`, `G*`) | Read current docs for the provider selected in DB-0, enforce the $0 budget, and ask before any cloud change |
 | Manual account setup (`DB-0`) | Give the human the steps; do not do it for them |
 
 Questions and read-only analysis need no process.
@@ -133,21 +133,21 @@ Input validation at trust boundaries, error handling that prevents data loss, se
 
 ## 10. Project: Arsen 2.0
 
-Android strength-training log for the owner and a few friends. Offline first.
+Android strength-training log for athletes. Offline first. The web admin panel is reserved for the owner as sole administrator.
 
 ### Stack
 
 - `apps/mobile`: Expo (React Native), TypeScript, local SQLite.
 - `apps/admin`: React web.
 - `packages/core`: calculations and validation, no UI or platform code.
-- Cloud: new AWS Amplify (`amplifygen3`), Basic plan: PostgreSQL, Better Auth, Data API, hosting. Not Amplify Gen 2.
+- Cloud: provider and plan are undecided. DB-0/DB-1/DB-5 select and validate an option within the $0 budget before implementation.
 - Package manager: `pnpm`, exact versions.
 
-Amplify Gen 3 is new (November 2026). Read the current documentation before using any of its commands or APIs; do not rely on memory.
+Read the current documentation for the selected cloud provider before using its commands or APIs; do not rely on memory.
 
 ### Data rules
 
-- Training data is written locally first. The cloud is only for accounts, backups and the catalog.
+- Training data is written locally first. The cloud is reserved for accounts, backups, the global catalog, and the admin audit log.
 - Weight is stored in kg; convert only for display.
 - History joins by exercise ID, never by name.
 - Past sessions never change when a routine or exercise is renamed or deleted.
@@ -157,8 +157,7 @@ Amplify Gen 3 is new (November 2026). Read the current documentation before usin
 
 ### Cost rules
 
-- Amplify Basic only. No Pro, overages, S3, own Lambdas or other AWS services.
-- No paid service or library without approval.
+- $0 total budget. No paid services, paid plans, paid dependencies, or usage overages.
 - No secrets in the repo or in the app bundle.
 
 ### Languages and commands
